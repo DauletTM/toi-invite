@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234E0E18' stroke='%23C5A267' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23EAD9BC'%3E%D0%90%26%D0%90%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Montserrat:wght@300;400;500;600&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -37,8 +37,9 @@
             }
           },
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif']
+            serif: ['"Philosopher"', 'Georgia', 'serif'],
+            script: ['"Bad Script"', '"Philosopher"', 'cursive'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif']
           }
         }
       }
@@ -53,10 +54,14 @@
       --gold: #C5A267;
     }
 
+    html.auto-scrolling {
+      scroll-behavior: auto !important;
+    }
+
     body {
       background-color: var(--champagne-light);
       color: #2A060C;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Montserrat', system-ui, sans-serif;
       overflow-x: hidden;
     }
 
@@ -136,6 +141,23 @@
       opacity: 0;
       pointer-events: none;
     }
+
+    .gold-shimmer {
+      background: linear-gradient(120deg, #FCF8F2 10%, #EAD9BC 45%, #C5A267 75%, #FCF8F2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-burgundy-800 selection:text-champagne-100">
@@ -155,6 +177,15 @@
       </nav>
 
       <div class="flex items-center gap-2">
+        <button id="autoScrollBtn" type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-burgundy-800/70 hover:bg-burgundy-700 border border-champagne-400/30 text-champagne-200 text-xs transition-all"
+          aria-label="Автоматты жылжуды қосу немесе тоқтату">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+          <span id="autoScrollLabel" class="hidden sm:inline font-medium tracking-wide">Автожылжу</span>
+        </button>
+
         <button id="navMusicBtn" type="button"
           class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-burgundy-800/90 hover:bg-burgundy-700 border border-champagne-400/40 text-champagne-100 text-xs transition-all"
           aria-label="Әуенді қосу немесе тоқтату">
@@ -219,8 +250,8 @@
           Үйлену тойына шақыру
         </p>
 
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-champagne-100 font-medium leading-[1.05] tracking-wide">
-          Асқар <span class="block sm:inline italic text-champagne-400 font-normal">&amp;</span> Айгерим
+        <h1 class="font-script text-5xl sm:text-6xl lg:text-7xl gold-shimmer font-normal leading-[1.2] tracking-wide py-1">
+          Асқар <span class="block sm:inline text-champagne-400">&amp;</span> Айгерим
         </h1>
 
         <!-- Minimalist Kazakh-inspired ornamental divider -->
@@ -244,7 +275,7 @@
           <div class="flex items-center gap-3.5">
             <button id="heroMusicBtn" type="button"
               class="w-12 h-12 rounded-full bg-champagne-200 hover:bg-champagne-100 text-burgundy-900 flex items-center justify-center shrink-0 shadow-md transition-transform active:scale-95"
-              aria-label="Ерболат - Махаббатым әнін ойнату">
+              aria-label="Moldanazar — Махаббатым әнін ойнату">
               <svg id="heroPlayIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -256,9 +287,9 @@
             <div class="text-left min-w-0 flex-1">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] uppercase tracking-[0.18em] text-champagne-400">Той әуені</span>
-                <span id="audioModeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-burgundy-800 text-champagne-200/90 border border-champagne-400/20">YouTube аудио</span>
+                <span id="audioModeBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-burgundy-800 text-champagne-200/90 border border-champagne-400/20">Той әні</span>
               </div>
-              <p class="font-serif text-lg text-champagne-100 truncate">Ерболат — Махаббатым</p>
+              <p class="font-serif text-lg text-champagne-100 truncate">Moldanazar — Махаббатым</p>
             </div>
 
             <button id="toggleAudioOptionsBtn" type="button"
@@ -280,7 +311,7 @@
               <input id="customAudioInput" type="file" accept="audio/*" class="hidden" />
             </label>
 
-            <a href="https://www.youtube.com/watch?v=yi_6Dq51YZM" target="_blank" rel="noopener noreferrer"
+            <a href="https://www.youtube.com/watch?v=QQgH4IRbMSs" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-champagne-400/15 hover:bg-champagne-400/25 text-champagne-200 border border-champagne-400/30 transition-colors">
               <span>YouTube-та тыңдау</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -307,7 +338,7 @@
 
   <!-- Invitation Text Section -->
   <section id="invitation" class="silk-bg scroll-mt-14 py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-3xl mx-auto">
+    <div class="max-w-3xl mx-auto reveal-section">
       <div class="gold-border-double bg-champagne-50/95 rounded-3xl border border-champagne-400/50 shadow-xl px-6 py-12 sm:px-14 sm:py-16 text-center">
         <!-- Ornamental Crest -->
         <div class="w-14 h-14 mx-auto mb-6 rounded-full bg-burgundy-800 text-champagne-200 flex items-center justify-center border-2 border-champagne-400 shadow-md">
@@ -322,7 +353,7 @@
           Құрметті ағайын-туыс, құда-жекжат, дос-жаран!
         </h2>
 
-        <p class="font-serif text-xl sm:text-2xl text-burgundy-950/90 leading-relaxed max-w-2xl mx-auto mb-10">
+        <p class="font-script text-xl sm:text-2xl text-burgundy-950/90 leading-relaxed max-w-2xl mx-auto mb-10">
           Сіздерді ұлымыз Асқар мен келініміз Айгеримнің үйлену тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз.
         </p>
 
@@ -363,7 +394,7 @@
 
   <!-- Calendar & Live Countdown Section -->
   <section id="countdown" class="burgundy-velvet scroll-mt-14 py-16 sm:py-24 px-4 sm:px-6 text-champagne-100">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-5xl mx-auto reveal-section">
       <div class="text-center mb-12">
         <p class="text-xs uppercase tracking-[0.26em] text-champagne-300 font-medium mb-3">
           Асыға күтеміз
@@ -429,7 +460,7 @@
 
   <!-- Venue & Dress Code Section -->
   <section id="venue" class="silk-bg scroll-mt-14 py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto">
+    <div class="max-w-5xl mx-auto reveal-section">
       <div class="text-center mb-12">
         <p class="text-xs uppercase tracking-[0.26em] text-champagne-500 font-semibold mb-3">
           Мекенжай және стиль
@@ -506,7 +537,7 @@
 
   <!-- RSVP Questionnaire Section -->
   <section id="rsvp" class="burgundy-velvet scroll-mt-14 py-16 sm:py-24 px-4 sm:px-6">
-    <div class="max-w-2xl mx-auto">
+    <div class="max-w-2xl mx-auto reveal-section">
       <div class="text-center mb-10">
         <p class="text-xs uppercase tracking-[0.26em] text-champagne-300 font-medium mb-3">
           Қонақ сауалнамасы
@@ -679,7 +710,7 @@
     <div class="max-w-3xl mx-auto">
       <p class="font-serif text-3xl text-champagne-200 tracking-wider mb-2">Асқар &amp; Айгерим</p>
       <p class="text-xs uppercase tracking-[0.24em] text-champagne-400 mb-4">19.12.2026 • Ақтөбе • Думаш мейрамханасы</p>
-      <p class="text-sm font-serif italic text-champagne-200/75">
+      <p class="text-base sm:text-lg font-script text-champagne-200/80">
         Базарбай-Қаламсия әулетінің ақ дастарханында жүздескенше!
       </p>
     </div>
@@ -690,13 +721,14 @@
     class="toast-exit fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-champagne-100 text-burgundy-900 border border-champagne-400 shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 whitespace-nowrap">
   </div>
 
-  <!-- Hidden HTML5 Audio element for custom uploaded MP3 -->
-  <audio id="customAudioEl" loop></audio>
+  <!-- Autoplay Unlock Hint (shown only if browser blocks immediate unmuted playback) -->
+  <button id="autoplayHint" type="button"
+    class="hidden fixed bottom-5 right-4 z-40 px-4 py-2.5 rounded-full bg-burgundy-900/95 hover:bg-burgundy-800 text-champagne-100 border border-champagne-400/50 shadow-xl text-xs font-medium flex items-center gap-2 backdrop-blur-md transition-all animate-pulse">
+    <span>🔊 Әуенді қосу үшін экранды түртіңіз</span>
+  </button>
 
-  <!-- Hidden YouTube Player for Ерболат — Махаббатым -->
-  <div id="ytPlayerWrap" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0.001;pointer-events:none;overflow:hidden;">
-    <div id="ytPlayer"></div>
-  </div>
+  <!-- Native HTML5 Audio element (Moldanazar — Махаббатым) -->
+  <audio id="bgAudio" src="music.mp3" loop autoplay preload="auto" playsinline></audio>
 
   <script>
     (function () {
@@ -834,8 +866,7 @@
         showToast('Той күні күнтізбе файлы ретінде жүктелді');
       });
 
-      // --- Music Player (YouTube IFrame API + Web Audio Fallback + Custom MP3) ---
-      const YOUTUBE_VIDEO_ID = 'yi_6Dq51YZM';
+      // --- Music Player (Native MP3 + Immediate Autoplay + Custom MP3) ---
       const navMusicBtn = document.getElementById('navMusicBtn');
       const navMusicLabel = document.getElementById('navMusicLabel');
       const navEq = document.getElementById('navEq');
@@ -845,67 +876,20 @@
       const toggleAudioOptionsBtn = document.getElementById('toggleAudioOptionsBtn');
       const audioOptionsPanel = document.getElementById('audioOptionsPanel');
       const customAudioInput = document.getElementById('customAudioInput');
-      const customAudioEl = document.getElementById('customAudioEl');
+      const bgAudio = document.getElementById('bgAudio');
       const audioModeBadge = document.getElementById('audioModeBadge');
+      const autoplayHint = document.getElementById('autoplayHint');
 
-      let isPlaying = false;
-      let hasCustomAudio = false;
       let customAudioObjectUrl = null;
-      let audioCtx = null;
-      let melodyInterval = null;
-      let noteStep = 0;
+      let userPausedMusic = false;
 
-      let ytPlayer = null;
-      let ytReady = false;
-      let ytFailed = false;
-      let pendingYtPlay = false;
-      let ytTimeout = null;
-
-      // Gentle romantic waltz chord arpeggio (D major / B minor / G major / A major)
-      const melodyNotes = [
-        293.66, 369.99, 440.00, 587.33, 440.00, 369.99,
-        246.94, 293.66, 369.99, 493.88, 369.99, 293.66,
-        196.00, 293.66, 392.00, 493.88, 392.00, 293.66,
-        220.00, 277.18, 329.63, 440.00, 369.99, 329.63
-      ];
-
-      function playSynthNote(freq) {
-        if (!audioCtx) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-
-        osc.type = 'sine';
-        osc2.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-        osc2.frequency.setValueAtTime(freq * 2, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
-
-        const gain2 = audioCtx.createGain();
-        gain2.gain.setValueAtTime(0.015, now);
-        gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
-
-        osc.connect(gain);
-        osc2.connect(gain2);
-        gain2.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc.start(now);
-        osc2.start(now);
-        osc.stop(now + 1.2);
-        osc2.stop(now + 0.8);
-      }
-
-      function syncMusicUI() {
-        if (isPlaying) {
+      function syncMusicUI(playing) {
+        if (playing) {
           heroPlayIcon.classList.add('hidden');
           heroPauseIcon.classList.remove('hidden');
           navEq.classList.add('eq-playing');
           navMusicLabel.textContent = 'Тоқтату';
+          autoplayHint.classList.add('hidden');
         } else {
           heroPlayIcon.classList.remove('hidden');
           heroPauseIcon.classList.add('hidden');
@@ -914,189 +898,77 @@
         }
       }
 
-      function startSynthMelody() {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          if (melodyInterval) clearInterval(melodyInterval);
-          playSynthNote(melodyNotes[noteStep % melodyNotes.length]);
-          noteStep++;
-          melodyInterval = setInterval(() => {
-            playSynthNote(melodyNotes[noteStep % melodyNotes.length]);
-            noteStep++;
-          }, 520);
-          isPlaying = true;
-          syncMusicUI();
-        } catch (e) {
-          showToast('Браузер аудионы қолдамайды');
-        }
+      bgAudio.addEventListener('play', () => syncMusicUI(true));
+      bgAudio.addEventListener('pause', () => syncMusicUI(false));
+      bgAudio.addEventListener('ended', () => syncMusicUI(false));
+
+      function removeUnlockListeners() {
+        window.removeEventListener('pointerdown', unlockAudioOnInteraction, true);
+        window.removeEventListener('touchstart', unlockAudioOnInteraction, true);
+        window.removeEventListener('click', unlockAudioOnInteraction, true);
+        window.removeEventListener('keydown', unlockAudioOnInteraction, true);
       }
 
-      function fallbackToSynth(reasonMsg) {
-        ytFailed = true;
-        pendingYtPlay = false;
-        if (ytTimeout) {
-          clearTimeout(ytTimeout);
-          ytTimeout = null;
+      function unlockAudioOnInteraction(e) {
+        if (userPausedMusic) {
+          removeUnlockListeners();
+          return;
         }
-        audioModeBadge.textContent = 'Романтикалық әуен';
-        if (reasonMsg) showToast(reasonMsg);
-        startSynthMelody();
+        if (e && e.target && (heroMusicBtn.contains(e.target) || navMusicBtn.contains(e.target))) {
+          removeUnlockListeners();
+          return;
+        }
+        bgAudio.play().then(() => {
+          removeUnlockListeners();
+          autoplayHint.classList.add('hidden');
+        }).catch(() => {
+          // keep hint visible if still blocked
+        });
+      }
+
+      function tryAutoplay() {
+        const playPromise = bgAudio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            autoplayHint.classList.add('hidden');
+            syncMusicUI(true);
+          }).catch(() => {
+            autoplayHint.classList.remove('hidden');
+            window.addEventListener('pointerdown', unlockAudioOnInteraction, { capture: true, passive: true });
+            window.addEventListener('touchstart', unlockAudioOnInteraction, { capture: true, passive: true });
+            window.addEventListener('click', unlockAudioOnInteraction, { capture: true });
+            window.addEventListener('keydown', unlockAudioOnInteraction, { capture: true });
+          });
+        }
       }
 
       function startMusic() {
-        if (hasCustomAudio) {
-          customAudioEl.play().then(() => {
-            isPlaying = true;
-            syncMusicUI();
-          }).catch(() => {
-            showToast('Аудионы ойнату мүмкін болмады');
-          });
-          return;
-        }
-        if (ytReady && !ytFailed && ytPlayer && typeof ytPlayer.playVideo === 'function') {
-          try {
-            ytPlayer.playVideo();
-            isPlaying = true;
-            syncMusicUI();
-            return;
-          } catch (e) {
-            fallbackToSynth('YouTube ойнатылмады — романтикалық әуен қосылды');
-            return;
-          }
-        }
-        if (!ytFailed) {
-          pendingYtPlay = true;
-          audioModeBadge.textContent = 'Жүктелуде...';
-          isPlaying = true;
-          syncMusicUI();
-          if (ytTimeout) clearTimeout(ytTimeout);
-          ytTimeout = setTimeout(() => {
-            if (!ytReady && pendingYtPlay) {
-              fallbackToSynth('YouTube баяу жүктелді — романтикалық әуен қосылды');
-            }
-          }, 5000);
-          return;
-        }
-        startSynthMelody();
+        userPausedMusic = false;
+        bgAudio.play().then(() => {
+          removeUnlockListeners();
+          autoplayHint.classList.add('hidden');
+          syncMusicUI(true);
+        }).catch(() => {
+          showToast('Аудионы ойнату мүмкін болмады');
+        });
       }
 
       function stopMusic() {
-        if (hasCustomAudio) {
-          customAudioEl.pause();
-        }
-        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
-          try {
-            ytPlayer.pauseVideo();
-          } catch (e) {
-            // ignore
-          }
-        }
-        pendingYtPlay = false;
-        if (ytTimeout) {
-          clearTimeout(ytTimeout);
-          ytTimeout = null;
-        }
-        if (melodyInterval) {
-          clearInterval(melodyInterval);
-          melodyInterval = null;
-        }
-        isPlaying = false;
-        syncMusicUI();
+        userPausedMusic = true;
+        removeUnlockListeners();
+        autoplayHint.classList.add('hidden');
+        bgAudio.pause();
+        syncMusicUI(false);
       }
 
       function toggleMusic() {
-        if (isPlaying) stopMusic();
+        if (!bgAudio.paused) stopMusic();
         else startMusic();
       }
 
-      window.onYouTubeIframeAPIReady = function () {
-        if (typeof YT === 'undefined' || !YT.Player) {
-          ytFailed = true;
-          return;
-        }
-        const playerVars = {
-          autoplay: 0,
-          controls: 0,
-          loop: 1,
-          playlist: YOUTUBE_VIDEO_ID,
-          playsinline: 1,
-          rel: 0,
-          modestbranding: 1
-        };
-        if (location.protocol && location.protocol.startsWith('http')) {
-          playerVars.origin = location.origin;
-        }
-        ytPlayer = new YT.Player('ytPlayer', {
-          videoId: YOUTUBE_VIDEO_ID,
-          width: '200',
-          height: '200',
-          playerVars: playerVars,
-          events: {
-            onReady: function () {
-              ytReady = true;
-              if (ytTimeout) {
-                clearTimeout(ytTimeout);
-                ytTimeout = null;
-              }
-              if (pendingYtPlay && !hasCustomAudio) {
-                pendingYtPlay = false;
-                ytPlayer.playVideo();
-              }
-            },
-            onStateChange: function (event) {
-              if (hasCustomAudio) return;
-              if (event.data === YT.PlayerState.PLAYING) {
-                isPlaying = true;
-                audioModeBadge.textContent = 'YouTube аудио';
-                syncMusicUI();
-              } else if (event.data === YT.PlayerState.PAUSED) {
-                isPlaying = false;
-                syncMusicUI();
-              } else if (event.data === YT.PlayerState.ENDED) {
-                ytPlayer.seekTo(0);
-                ytPlayer.playVideo();
-              } else if (event.data === YT.PlayerState.BUFFERING) {
-                audioModeBadge.textContent = 'Жүктелуде...';
-              }
-            },
-            onError: function () {
-              ytFailed = true;
-              if (ytTimeout) {
-                clearTimeout(ytTimeout);
-                ytTimeout = null;
-              }
-              if ((isPlaying || pendingYtPlay) && !hasCustomAudio) {
-                fallbackToSynth('YouTube ойнатылмады — романтикалық әуен қосылды');
-              } else {
-                audioModeBadge.textContent = 'Романтикалық әуен';
-              }
-            }
-          }
-        });
-      };
-
-      (function loadYouTubeAPI() {
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        tag.async = true;
-        tag.onerror = function () {
-          ytFailed = true;
-          if (!hasCustomAudio) {
-            audioModeBadge.textContent = 'Романтикалық әуен';
-          }
-        };
-        const firstScript = document.getElementsByTagName('script')[0];
-        if (firstScript && firstScript.parentNode) {
-          firstScript.parentNode.insertBefore(tag, firstScript);
-        } else {
-          document.head.appendChild(tag);
-        }
-      })();
-
       heroMusicBtn.addEventListener('click', toggleMusic);
       navMusicBtn.addEventListener('click', toggleMusic);
+      autoplayHint.addEventListener('click', startMusic);
 
       toggleAudioOptionsBtn.addEventListener('click', () => {
         const isHidden = audioOptionsPanel.classList.toggle('hidden');
@@ -1111,12 +983,124 @@
           URL.revokeObjectURL(customAudioObjectUrl);
         }
         customAudioObjectUrl = URL.createObjectURL(file);
-        customAudioEl.src = customAudioObjectUrl;
-        hasCustomAudio = true;
+        bgAudio.src = customAudioObjectUrl;
         audioModeBadge.textContent = 'Жүктелген MP3';
         startMusic();
         showToast('Аудио файл қосылды: ' + file.name);
       });
+
+      tryAutoplay();
+
+      // --- Smooth Auto-Scroll ("Автокарусель") ---
+      const autoScrollBtn = document.getElementById('autoScrollBtn');
+      const autoScrollLabel = document.getElementById('autoScrollLabel');
+      const AUTO_SCROLL_SPEED = 36; // px per second
+      let autoScrolling = false;
+      let autoScrollRaf = null;
+      let lastScrollTs = 0;
+      let scrollAccumulator = 0;
+      let userInteractedEarly = false;
+
+      function syncAutoScrollUI() {
+        if (autoScrolling) {
+          autoScrollBtn.classList.add('bg-champagne-200', 'text-burgundy-900', 'border-champagne-200');
+          autoScrollBtn.classList.remove('bg-burgundy-800/70', 'text-champagne-200', 'border-champagne-400/30');
+          autoScrollLabel.textContent = 'Тоқтату';
+        } else {
+          autoScrollBtn.classList.remove('bg-champagne-200', 'text-burgundy-900', 'border-champagne-200');
+          autoScrollBtn.classList.add('bg-burgundy-800/70', 'text-champagne-200', 'border-champagne-400/30');
+          autoScrollLabel.textContent = 'Автожылжу';
+        }
+      }
+
+      function stopAutoScroll() {
+        userInteractedEarly = true;
+        if (!autoScrolling) return;
+        autoScrolling = false;
+        if (autoScrollRaf) {
+          cancelAnimationFrame(autoScrollRaf);
+          autoScrollRaf = null;
+        }
+        document.documentElement.classList.remove('auto-scrolling');
+        syncAutoScrollUI();
+      }
+
+      function autoScrollStep(ts) {
+        if (!autoScrolling) return;
+        if (!lastScrollTs) lastScrollTs = ts;
+        const dt = Math.min(50, ts - lastScrollTs) / 1000;
+        lastScrollTs = ts;
+
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxY - 4) {
+          stopAutoScroll();
+          return;
+        }
+
+        scrollAccumulator += AUTO_SCROLL_SPEED * dt;
+        const stepPx = Math.floor(scrollAccumulator);
+        if (stepPx >= 1) {
+          window.scrollBy(0, stepPx);
+          scrollAccumulator -= stepPx;
+        }
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      function startAutoScroll() {
+        if (autoScrolling) return;
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxY - 4) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+        autoScrolling = true;
+        lastScrollTs = 0;
+        scrollAccumulator = 0;
+        document.documentElement.classList.add('auto-scrolling');
+        syncAutoScrollUI();
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+      }
+
+      autoScrollBtn.addEventListener('click', () => {
+        if (autoScrolling) stopAutoScroll();
+        else startAutoScroll();
+      });
+
+      window.addEventListener('wheel', stopAutoScroll, { passive: true });
+      window.addEventListener('touchmove', stopAutoScroll, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', 'Home', 'End', ' '].includes(e.key)) {
+          stopAutoScroll();
+        }
+      });
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', stopAutoScroll);
+      });
+      const rsvpFormEl = document.getElementById('rsvpForm');
+      if (rsvpFormEl) {
+        rsvpFormEl.addEventListener('focusin', stopAutoScroll);
+      }
+
+      setTimeout(() => {
+        if (!userInteractedEarly && window.scrollY < 10) {
+          startAutoScroll();
+        }
+      }, 1200);
+
+      // --- Gentle Scroll Reveal ---
+      const revealEls = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
 
       // --- RSVP Form Logic ---
       // Опционально: укажите номер организатора в формате '77001234567', чтобы кнопка открывала чат напрямую
